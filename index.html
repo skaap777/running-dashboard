@@ -793,6 +793,104 @@
             margin-top: 24px;
         }
 
+        .runs-grid.list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .view-toggle {
+            padding: 10px 14px;
+            min-width: auto;
+        }
+
+        /* List View Styles */
+        .run-list-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 80px 80px 80px 70px 40px;
+            gap: 16px;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+
+        .run-list-item:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary);
+        }
+
+        .run-list-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .run-list-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .run-list-category {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .run-list-stat {
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .run-list-stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .run-list-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .run-list-actions button {
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border: none;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .run-list-actions button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .run-list-item {
+                grid-template-columns: 80px 1fr 70px 70px 50px;
+            }
+            .run-list-item > *:nth-child(5),
+            .run-list-item > *:nth-child(6) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .run-list-item {
+                grid-template-columns: 1fr 70px 70px;
+            }
+            .run-list-item > *:nth-child(1) {
+                display: none;
+            }
+        }
+
         .run-card {
             background: var(--bg-secondary);
             border-radius: var(--radius-xl);
@@ -1626,6 +1724,9 @@
                     </select>
                     <button class="btn btn-primary" onclick="openModal()">+ Add Run</button>
                     <button class="btn btn-primary" onclick="openBulkModal()" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);">Bulk Import</button>
+                    <button class="btn btn-secondary view-toggle" onclick="toggleRunsView()" title="Toggle view">
+                        <span id="viewToggleIcon">&#9776;</span>
+                    </button>
                 </div>
                 <div class="category-filters" id="categoryFilters"></div>
             </div>
@@ -2027,11 +2128,16 @@
 
             const goalPacePerKm = calculateGoalPace(config.goalTime, config.distance);
 
-            // Use custom paces if defined, otherwise calculate from goal time
+            // Use custom paces if defined, otherwise calculate from runs or goal time
             let paceZones;
             if (config.useCustomPaces && config.customPaces) {
+                // User has set custom paces
                 paceZones = buildCustomPaceZones(config.customPaces);
+            } else if (runs && runs.length > 0) {
+                // Calculate from actual run data
+                paceZones = calculatePaceZonesFromRuns(goalPacePerKm);
             } else {
+                // Fall back to formula based on goal time
                 paceZones = calculatePaceZones(goalPacePerKm);
             }
 
@@ -2063,6 +2169,59 @@
                 marathon: { min: marathon, max: easy, name: 'Marathon', class: 'marathon' },
                 tempo: { min: tempo, max: marathon, name: 'Tempo', class: 'tempo' },
                 interval: { min: 0, max: tempo, name: 'Interval', class: 'interval' }
+            };
+        }
+
+        // Calculate pace zones from actual run data
+        function calculatePaceZonesFromRuns(fallbackGoalPace) {
+            // Map run categories to pace zone types
+            const categoryMapping = {
+                'Recovery': 'recovery',
+                'Easy Run': 'easy',
+                'Long Run': 'easy',  // Long runs are typically at easy pace
+                'Marathon Pace': 'marathon',
+                'Tempo': 'tempo',
+                'Interval': 'interval',
+                'Hill Repeats': 'interval',
+                'Strides': 'interval'
+            };
+
+            // Calculate average pace for each zone from runs
+            const zonePaces = {};
+            const zoneCounts = {};
+
+            runs.forEach(run => {
+                const zone = categoryMapping[run.category];
+                if (zone && run.pace) {
+                    if (!zonePaces[zone]) {
+                        zonePaces[zone] = 0;
+                        zoneCounts[zone] = 0;
+                    }
+                    zonePaces[zone] += run.pace;
+                    zoneCounts[zone]++;
+                }
+            });
+
+            // Calculate averages
+            const avgPaces = {};
+            for (const zone in zonePaces) {
+                avgPaces[zone] = Math.round(zonePaces[zone] / zoneCounts[zone]);
+            }
+
+            // Use actual data if available, otherwise fall back to calculated
+            const recovery = avgPaces.recovery || (fallbackGoalPace + 45);
+            const easy = avgPaces.easy || (fallbackGoalPace + 25);
+            const marathon = avgPaces.marathon || fallbackGoalPace;
+            const tempo = avgPaces.tempo || (fallbackGoalPace - 30);
+            const interval = avgPaces.interval || (fallbackGoalPace - 45);
+
+            // Build zones with proper ranges (add buffer around averages)
+            return {
+                recovery: { min: Math.round(easy + 15), max: Infinity, name: 'Recovery', class: 'recovery' },
+                easy: { min: Math.round(marathon + 10), max: Math.round(easy + 15), name: 'Easy', class: 'easy' },
+                marathon: { min: Math.round(tempo + 15), max: Math.round(marathon + 10), name: 'Marathon', class: 'marathon' },
+                tempo: { min: Math.round(interval + 15), max: Math.round(tempo + 15), name: 'Tempo', class: 'tempo' },
+                interval: { min: 0, max: Math.round(interval + 15), name: 'Interval', class: 'interval' }
             };
         }
 
@@ -2310,6 +2469,21 @@
         let searchQuery = '';
         let editingId = null;
         let currentGpxData = null;
+        let runsViewMode = localStorage.getItem('runsViewMode') || 'cards'; // 'cards' or 'list'
+
+        function toggleRunsView() {
+            runsViewMode = runsViewMode === 'cards' ? 'list' : 'cards';
+            localStorage.setItem('runsViewMode', runsViewMode);
+            document.getElementById('viewToggleIcon').innerHTML = runsViewMode === 'cards' ? '&#9776;' : '&#9638;';
+            renderRuns();
+        }
+
+        function loadRunsViewMode() {
+            const icon = document.getElementById('viewToggleIcon');
+            if (icon) {
+                icon.innerHTML = runsViewMode === 'cards' ? '&#9776;' : '&#9638;';
+            }
+        }
         let maps = {};
         let selectedWeekView = null; // Will be set dynamically to current week
 
@@ -2369,6 +2543,7 @@
             renderRacePredictor();
             renderPRs();
             setupEventListeners();
+            loadRunsViewMode();
             initSync();
             setInterval(updateRaceCountdown, 3600000);
         }
@@ -2695,6 +2870,7 @@
             maps = {};
 
             if (filtered.length === 0) {
+                container.classList.remove('list-view');
                 container.innerHTML = `
                     <div class="empty-state">
                         <div class="icon">&#127939;</div>
@@ -2705,63 +2881,88 @@
                 return;
             }
 
-            container.innerHTML = filtered.map(run => {
-                const paceZone = getPaceZone(run.pace);
+            if (runsViewMode === 'list') {
+                container.classList.add('list-view');
+                container.innerHTML = filtered.map(run => {
+                    const paceZone = getPaceZone(run.pace);
+                    const dateStr = new Date(run.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 
-                return `
-                <div class="run-card" data-id="${run.id}">
-                    <div class="run-card-header">
-                        <div class="card-actions">
-                            <button class="edit-btn" onclick="editRun(${run.id})" title="Edit">&#9998;</button>
-                            <button class="delete-btn" onclick="deleteRun(${run.id})" title="Delete">&times;</button>
+                    return `
+                    <div class="run-list-item" data-id="${run.id}">
+                        <div class="run-list-date">${dateStr}<br><span style="font-size: 0.7rem;">W${run.week}</span></div>
+                        <div>
+                            <div class="run-list-title">${escapeHtml(run.title)}</div>
+                            <div class="run-list-category">${run.category} <span class="pace-badge pace-zone ${paceZone.class}" style="font-size: 0.65rem; padding: 2px 6px;">${paceZone.name}</span></div>
                         </div>
-                        <h3>${escapeHtml(run.title)}</h3>
-                        <div class="run-meta">
-                            <span class="run-date">${formatDate(run.date)}</span>
-                            <span class="week-badge">Week ${run.week}</span>
-                            <span class="category-tag">${run.category}</span>
-                            <span class="pace-badge pace-zone ${paceZone.class}">${paceZone.name}</span>
+                        <div class="run-list-stat">${run.distance.toFixed(1)}<br><span class="run-list-stat-label">km</span></div>
+                        <div class="run-list-stat">${formatPace(run.pace)}<br><span class="run-list-stat-label">/km</span></div>
+                        <div class="run-list-stat">${formatDuration(run.duration)}<br><span class="run-list-stat-label">time</span></div>
+                        <div class="run-list-stat">${run.elevationGain}<br><span class="run-list-stat-label">m+</span></div>
+                        <div class="run-list-actions">
+                            <button onclick="editRun(${run.id})" title="Edit">&#9998;</button>
                         </div>
                     </div>
-                    <div class="run-stats">
-                        <div class="stat">
-                            <div class="stat-value">${run.distance.toFixed(2)}</div>
-                            <div class="stat-label">KM</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value">${formatDuration(run.duration)}</div>
-                            <div class="stat-label">Time</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value">${formatPace(run.pace)}</div>
-                            <div class="stat-label">Pace</div>
-                        </div>
-                        ${run.gap ? `<div class="stat">
-                            <div class="stat-value">${formatPace(run.gap)}</div>
-                            <div class="stat-label">GAP</div>
-                        </div>` : ''}
-                        ${run.avgHR ? `<div class="stat">
-                            <div class="stat-value">${run.avgHR}</div>
-                            <div class="stat-label">Avg HR</div>
-                        </div>` : ''}
-                    </div>
-                    ${run.hrZones ? renderHRZoneBar(run.hrZones, run.duration) : ''}
-                    <div class="run-details">
-                        <div class="detail-item"><span class="detail-label">Elev Gain</span><span class="detail-value">${run.elevationGain}m</span></div>
-                        <div class="detail-item"><span class="detail-label">Elev Loss</span><span class="detail-value">${run.elevationLoss}m</span></div>
-                        <div class="detail-item"><span class="detail-label">${run.maxHR ? 'Max HR' : 'Avg Speed'}</span><span class="detail-value">${run.maxHR ? run.maxHR + ' bpm' : (run.distance / (run.duration / 3600)).toFixed(1) + ' km/h'}</span></div>
-                        <div class="detail-item"><span class="detail-label">Calories</span><span class="detail-value">${run.calories} kcal</span></div>
-                    </div>
-                    <div class="run-map" id="map-${run.id}"></div>
-                    ${run.notes ? `<div class="run-notes">"${escapeHtml(run.notes)}"</div>` : ''}
-                </div>
-            `}).join('');
+                `}).join('');
+            } else {
+                container.classList.remove('list-view');
+                container.innerHTML = filtered.map(run => {
+                    const paceZone = getPaceZone(run.pace);
 
-            setTimeout(() => {
-                filtered.forEach(run => {
-                    if (run.trackPoints?.length > 0) initMap(run.id, run.trackPoints);
-                });
-            }, 100);
+                    return `
+                    <div class="run-card" data-id="${run.id}">
+                        <div class="run-card-header">
+                            <div class="card-actions">
+                                <button class="edit-btn" onclick="editRun(${run.id})" title="Edit">&#9998;</button>
+                                <button class="delete-btn" onclick="deleteRun(${run.id})" title="Delete">&times;</button>
+                            </div>
+                            <h3>${escapeHtml(run.title)}</h3>
+                            <div class="run-meta">
+                                <span class="run-date">${formatDate(run.date)}</span>
+                                <span class="week-badge">Week ${run.week}</span>
+                                <span class="category-tag">${run.category}</span>
+                                <span class="pace-badge pace-zone ${paceZone.class}">${paceZone.name}</span>
+                            </div>
+                        </div>
+                        <div class="run-stats">
+                            <div class="stat">
+                                <div class="stat-value">${run.distance.toFixed(2)}</div>
+                                <div class="stat-label">KM</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${formatDuration(run.duration)}</div>
+                                <div class="stat-label">Time</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${formatPace(run.pace)}</div>
+                                <div class="stat-label">Pace</div>
+                            </div>
+                            ${run.gap ? `<div class="stat">
+                                <div class="stat-value">${formatPace(run.gap)}</div>
+                                <div class="stat-label">GAP</div>
+                            </div>` : ''}
+                            ${run.avgHR ? `<div class="stat">
+                                <div class="stat-value">${run.avgHR}</div>
+                                <div class="stat-label">Avg HR</div>
+                            </div>` : ''}
+                        </div>
+                        ${run.hrZones ? renderHRZoneBar(run.hrZones, run.duration) : ''}
+                        <div class="run-details">
+                            <div class="detail-item"><span class="detail-label">Elev Gain</span><span class="detail-value">${run.elevationGain}m</span></div>
+                            <div class="detail-item"><span class="detail-label">Elev Loss</span><span class="detail-value">${run.elevationLoss}m</span></div>
+                            <div class="detail-item"><span class="detail-label">${run.maxHR ? 'Max HR' : 'Avg Speed'}</span><span class="detail-value">${run.maxHR ? run.maxHR + ' bpm' : (run.distance / (run.duration / 3600)).toFixed(1) + ' km/h'}</span></div>
+                            <div class="detail-item"><span class="detail-label">Calories</span><span class="detail-value">${run.calories} kcal</span></div>
+                        </div>
+                        <div class="run-map" id="map-${run.id}"></div>
+                        ${run.notes ? `<div class="run-notes">"${escapeHtml(run.notes)}"</div>` : ''}
+                    </div>
+                `}).join('');
+
+                setTimeout(() => {
+                    filtered.forEach(run => {
+                        if (run.trackPoints?.length > 0) initMap(run.id, run.trackPoints);
+                    });
+                }, 100);
+            }
         }
 
         function initMap(runId, trackPoints) {
