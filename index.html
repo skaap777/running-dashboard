@@ -805,6 +805,20 @@
         }
 
         /* List View Styles */
+        .run-list-header {
+            display: grid;
+            grid-template-columns: 100px 1fr 80px 80px 80px 70px 40px;
+            gap: 16px;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4px;
+        }
+
         .run-list-item {
             display: grid;
             grid-template-columns: 100px 1fr 80px 80px 80px 70px 40px;
@@ -873,9 +887,12 @@
         }
 
         @media (max-width: 900px) {
+            .run-list-header,
             .run-list-item {
                 grid-template-columns: 80px 1fr 70px 70px 50px;
             }
+            .run-list-header > *:nth-child(5),
+            .run-list-header > *:nth-child(6),
             .run-list-item > *:nth-child(5),
             .run-list-item > *:nth-child(6) {
                 display: none;
@@ -883,9 +900,11 @@
         }
 
         @media (max-width: 600px) {
+            .run-list-header,
             .run-list-item {
                 grid-template-columns: 1fr 70px 70px;
             }
+            .run-list-header > *:nth-child(1),
             .run-list-item > *:nth-child(1) {
                 display: none;
             }
@@ -2883,7 +2902,18 @@
 
             if (runsViewMode === 'list') {
                 container.classList.add('list-view');
-                container.innerHTML = filtered.map(run => {
+                const header = `
+                    <div class="run-list-header">
+                        <div>Date</div>
+                        <div>Run</div>
+                        <div>Dist</div>
+                        <div>Pace</div>
+                        <div>Time</div>
+                        <div>Elev</div>
+                        <div></div>
+                    </div>
+                `;
+                const rows = filtered.map(run => {
                     const paceZone = getPaceZone(run.pace);
                     const dateStr = new Date(run.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 
@@ -2894,15 +2924,16 @@
                             <div class="run-list-title">${escapeHtml(run.title)}</div>
                             <div class="run-list-category">${run.category} <span class="pace-badge pace-zone ${paceZone.class}" style="font-size: 0.65rem; padding: 2px 6px;">${paceZone.name}</span></div>
                         </div>
-                        <div class="run-list-stat">${run.distance.toFixed(1)}<br><span class="run-list-stat-label">km</span></div>
-                        <div class="run-list-stat">${formatPace(run.pace)}<br><span class="run-list-stat-label">/km</span></div>
-                        <div class="run-list-stat">${formatDuration(run.duration)}<br><span class="run-list-stat-label">time</span></div>
-                        <div class="run-list-stat">${run.elevationGain}<br><span class="run-list-stat-label">m+</span></div>
+                        <div class="run-list-stat">${run.distance.toFixed(1)} km</div>
+                        <div class="run-list-stat">${formatPace(run.pace)}</div>
+                        <div class="run-list-stat">${formatDuration(run.duration)}</div>
+                        <div class="run-list-stat">${run.elevationGain}m</div>
                         <div class="run-list-actions">
                             <button onclick="editRun(${run.id})" title="Edit">&#9998;</button>
                         </div>
                     </div>
                 `}).join('');
+                container.innerHTML = header + rows;
             } else {
                 container.classList.remove('list-view');
                 container.innerHTML = filtered.map(run => {
