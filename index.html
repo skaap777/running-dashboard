@@ -3283,12 +3283,16 @@
             const run = runs.find(r => r.id === id);
             if (!run) return;
 
+            // Reset form first
+            document.getElementById('runForm').reset();
+
             editingId = id;
             currentGpxData = {
                 trackPoints: run.trackPoints, distance: run.distance, duration: run.duration,
                 pace: run.pace, elevationGain: run.elevationGain, elevationLoss: run.elevationLoss,
                 maxElevation: run.maxElevation, minElevation: run.minElevation,
-                avgSpeed: run.avgSpeed, calories: run.calories, date: run.date
+                avgSpeed: run.avgSpeed, calories: run.calories, date: run.date,
+                avgHR: run.avgHR, maxHR: run.maxHR, hrZones: run.hrZones, gap: run.gap
             };
 
             document.getElementById('modalTitle').textContent = 'Edit Run';
@@ -3296,6 +3300,7 @@
             document.getElementById('title').value = run.title;
             document.getElementById('week').value = run.week;
             document.getElementById('category').value = run.category;
+            console.log('Editing run category:', run.category); // Debug
             document.getElementById('notes').value = run.notes || '';
             document.getElementById('fileName').textContent = 'GPX data loaded';
             document.getElementById('gpxPreview').classList.add('active');
