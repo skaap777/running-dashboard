@@ -2896,9 +2896,22 @@
 
             const formatPaceRange = (zone) => {
                 if (!zone) return '';
-                const minPace = formatPace(zone.min);
-                const maxPace = zone.max === Infinity ? '' : formatPace(zone.max);
-                return maxPace ? `${minPace}-${maxPace}/km` : `${minPace}/km or slower`;
+                // min = fastest pace (lower seconds), max = slowest pace (higher seconds)
+                // Display as "slow-fast" range, e.g., "5:00-4:30/km"
+                if (zone.min === 0 || zone.min < 60) {
+                    // "Faster than X" - for intervals
+                    const maxPace = formatPace(zone.max);
+                    return `< ${maxPace}/km`;
+                }
+                if (zone.max === Infinity) {
+                    // "Slower than X" - for recovery
+                    const minPace = formatPace(zone.min);
+                    return `${minPace}/km or slower`;
+                }
+                // Normal range: show slower-faster
+                const slowPace = formatPace(zone.max);
+                const fastPace = formatPace(zone.min);
+                return `${slowPace}-${fastPace}/km`;
             };
 
             switch (type) {
