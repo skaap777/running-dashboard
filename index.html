@@ -3082,7 +3082,7 @@
                         <div class="run-list-date">${dateStr}<br><span style="font-size: 0.7rem;">W${run.week}</span></div>
                         <div>
                             <div class="run-list-title">${escapeHtml(run.title)}</div>
-                            <div class="run-list-category">${run.category} <span class="pace-badge pace-zone ${paceZone.class}" style="font-size: 0.65rem; padding: 2px 6px;">${paceZone.name}</span></div>
+                            <div class="run-list-category">${run.category}</div>
                         </div>
                         <div class="run-list-stat">${run.distance.toFixed(1)} km</div>
                         <div class="run-list-stat">${formatPace(run.pace)}</div>
@@ -3111,7 +3111,6 @@
                                 <span class="run-date">${formatDate(run.date)}</span>
                                 <span class="week-badge">Week ${run.week}</span>
                                 <span class="category-tag">${run.category}</span>
-                                <span class="pace-badge pace-zone ${paceZone.class}">${paceZone.name}</span>
                             </div>
                         </div>
                         <div class="run-stats">
