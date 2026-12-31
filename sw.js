@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marathon-dashboard-v16';
+const CACHE_NAME = 'marathon-dashboard-v17';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -1538,17 +1538,25 @@
         }
 
         @media (max-width: 768px) {
-            header h1 { font-size: 1.75rem; }
-            .race-stat { padding: 12px 20px; }
-            .race-stat .value { font-size: 1.5rem; }
+            header h1 { font-size: 1.5rem; }
+            #headerSubtitle { font-size: 0.8rem; }
+            .race-stat { padding: 10px 16px; }
+            .race-stat .value { font-size: 1.25rem; }
+            .race-stat .label { font-size: 0.65rem; }
             .runs-grid { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
             .week-summary-grid { grid-template-columns: repeat(2, 1fr); }
             .pace-grid { grid-template-columns: repeat(2, 1fr); }
-            .container { padding: 16px; }
+            .container { padding: 12px; }
             .tab-nav {
                 gap: 4px;
                 padding: 4px;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                background: var(--bg-primary);
+                margin: 0 -12px 16px;
+                padding: 8px 12px;
             }
             .tab-btn {
                 padding: 10px 12px;
@@ -1558,7 +1566,7 @@
                 position: static;
                 display: flex;
                 justify-content: center;
-                margin-top: 16px;
+                margin-top: 12px;
                 gap: 8px;
             }
             .header-btn {
@@ -1573,16 +1581,60 @@
                 margin-top: 8px;
             }
             .header-content { text-align: center; }
+            /* Hide less essential elements on mobile */
+            .long-run-chart { display: none; }
+            .phase-indicator { display: none; }
+            /* Simplify cards */
+            .card { border-radius: var(--radius-md); }
+            .card-header { padding: 12px 16px; }
+            .card-body { padding: 12px 16px; }
+            /* Compact search bar */
+            .search-bar {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .search-input {
+                width: 100%;
+                order: -1;
+            }
+            .week-filter {
+                flex: 1;
+            }
+            .search-bar .btn {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+            /* Modal improvements */
+            .modal {
+                margin: 10px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
         }
 
         @media (max-width: 480px) {
-            header { padding: 24px 16px 32px; }
-            header h1 { font-size: 1.5rem; }
+            header { padding: 20px 16px 28px; }
+            header h1 { font-size: 1.3rem; }
+            #headerSubtitle { font-size: 0.75rem; }
+            .race-info {
+                gap: 4px;
+                flex-wrap: wrap;
+            }
+            .race-stat {
+                padding: 8px 12px;
+                min-width: 70px;
+            }
+            .race-stat .value { font-size: 1.1rem; }
             .week-summary-grid { grid-template-columns: repeat(2, 1fr); }
-            .modal { padding: 24px; }
-            .race-info { gap: 8px; }
-            .race-stat { padding: 10px 16px; }
-            .race-stat .value { font-size: 1.25rem; }
+            .modal { padding: 16px; }
+            /* Hide more on very small screens */
+            .pace-zones { display: none; }
+            .analytics-charts { display: none; }
+        }
+
+        /* Mobile body class for JS-driven hiding */
+        body.is-mobile .desktop-only {
+            display: none !important;
         }
 
         body.dark-mode .leaflet-tile {
@@ -2488,7 +2540,12 @@
         let searchQuery = '';
         let editingId = null;
         let currentGpxData = null;
-        let runsViewMode = localStorage.getItem('runsViewMode') || 'cards'; // 'cards' or 'list'
+
+        // Mobile detection
+        const isMobile = window.innerWidth <= 768 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+        // Default to list view on mobile if no preference saved
+        let runsViewMode = localStorage.getItem('runsViewMode') || (isMobile ? 'list' : 'cards');
 
         function toggleRunsView() {
             runsViewMode = runsViewMode === 'cards' ? 'list' : 'cards';
@@ -2518,6 +2575,7 @@
 
         async function init() {
             loadDarkMode();
+            setupMobile();
             loadActiveTab();
 
             // Check for first-time setup (only for truly new users with no data)
@@ -2624,6 +2682,17 @@
             if (localStorage.getItem('darkMode') === 'true') {
                 document.body.classList.add('dark-mode');
                 document.getElementById('themeIcon').innerHTML = '&#9728;';
+            }
+        }
+
+        function setupMobile() {
+            if (isMobile) {
+                document.body.classList.add('is-mobile');
+                // Set viewport meta for better mobile rendering
+                let viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport) {
+                    viewport.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
+                }
             }
         }
 
