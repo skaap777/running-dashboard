@@ -1640,9 +1640,96 @@
         body.dark-mode .leaflet-tile {
             filter: brightness(0.75) contrast(1.2) saturate(0.8);
         }
+
+        /* Update Banner */
+        .update-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl), 0 0 30px rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 90%;
+        }
+
+        .update-banner.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .update-banner-icon {
+            font-size: 1.25rem;
+        }
+
+        .update-banner-text {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .update-banner-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .update-banner-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .update-banner-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 4px;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .update-banner-close:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .update-banner {
+                bottom: 70px;
+                left: 10px;
+                right: 10px;
+                transform: translateX(0) translateY(100px);
+                max-width: none;
+            }
+            .update-banner.show {
+                transform: translateX(0) translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Update notification banner -->
+    <div id="updateBanner" class="update-banner">
+        <span class="update-banner-icon">&#10024;</span>
+        <span class="update-banner-text">A new version is available!</span>
+        <button class="update-banner-btn" onclick="applyUpdate()">Update Now</button>
+        <button class="update-banner-close" onclick="dismissUpdate()">&times;</button>
+    </div>
+
     <header>
         <div class="header-buttons">
             <button class="header-btn" onclick="openSettingsModal()" title="Race Settings">&#9881;</button>
@@ -4613,11 +4700,66 @@
 
         document.addEventListener('DOMContentLoaded', init);
 
+        // Service Worker Update Management
+        let newWorker = null;
+
+        function showUpdateBanner() {
+            const banner = document.getElementById('updateBanner');
+            if (banner) {
+                banner.classList.add('show');
+            }
+        }
+
+        function dismissUpdate() {
+            const banner = document.getElementById('updateBanner');
+            if (banner) {
+                banner.classList.remove('show');
+            }
+        }
+
+        function applyUpdate() {
+            if (newWorker) {
+                newWorker.postMessage({ type: 'SKIP_WAITING' });
+            } else {
+                window.location.reload();
+            }
+        }
+
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
-                .then(reg => console.log('Service Worker registered'))
+                .then(reg => {
+                    console.log('Service Worker registered');
+
+                    // Check for updates immediately
+                    reg.update();
+
+                    // Check for updates periodically (every 5 minutes)
+                    setInterval(() => reg.update(), 5 * 60 * 1000);
+
+                    // Listen for new service worker installing
+                    reg.addEventListener('updatefound', () => {
+                        newWorker = reg.installing;
+
+                        newWorker.addEventListener('statechange', () => {
+                            // When new worker is installed and waiting
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // New version available
+                                showUpdateBanner();
+                            }
+                        });
+                    });
+                })
                 .catch(err => console.log('Service Worker registration failed:', err));
+
+            // Reload page when new service worker takes control
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!refreshing) {
+                    refreshing = true;
+                    window.location.reload();
+                }
+            });
         }
     </script>
 </body>

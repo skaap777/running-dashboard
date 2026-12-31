@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marathon-dashboard-v17';
+const CACHE_NAME = 'marathon-dashboard-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -16,7 +16,14 @@ self.addEventListener('install', (event) => {
       return cache.addAll(ASSETS_TO_CACHE);
     })
   );
-  self.skipWaiting();
+  // Don't auto-skip waiting - let user decide when to update
+});
+
+// Listen for skip waiting message from main thread
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 // Activate - clean old caches
