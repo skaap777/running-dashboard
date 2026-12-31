@@ -890,6 +890,269 @@
             color: white;
         }
 
+        /* Plan Tab Styles */
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .plan-progress-summary {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .plan-progress-stat {
+            text-align: center;
+        }
+
+        .plan-progress-stat .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .plan-progress-stat .label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .plan-week {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .plan-week.current {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary), var(--shadow-md);
+        }
+
+        .plan-week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .plan-week-header:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .plan-week-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .plan-week-number {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .plan-phase-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .plan-phase-badge.base { background: rgba(124, 154, 120, 0.2); color: #7C9A78; }
+        .plan-phase-badge.build { background: rgba(201, 138, 62, 0.2); color: #C98A3E; }
+        .plan-phase-badge.peak { background: rgba(232, 130, 60, 0.2); color: #E8823C; }
+        .plan-phase-badge.taper { background: rgba(91, 107, 102, 0.2); color: #8B9B96; }
+        .plan-phase-badge.race-week { background: rgba(217, 83, 79, 0.2); color: #D9534F; }
+
+        .plan-week-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .plan-week-stat {
+            text-align: right;
+        }
+
+        .plan-week-stat .value {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .plan-week-stat .label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .plan-week-stat.completed .value {
+            color: var(--success);
+        }
+
+        .plan-week-progress {
+            width: 60px;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .plan-week-progress-bar {
+            height: 100%;
+            background: var(--success);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .plan-week-toggle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .plan-week.expanded .plan-week-toggle {
+            transform: rotate(180deg);
+        }
+
+        .plan-week-body {
+            display: none;
+            padding: 0 20px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .plan-week.expanded .plan-week-body {
+            display: block;
+        }
+
+        .plan-session {
+            display: grid;
+            grid-template-columns: 50px 1fr auto;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .plan-session:last-child {
+            border-bottom: none;
+        }
+
+        .plan-session-day {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .plan-session-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .plan-session-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-session-type {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .plan-session-type.easy { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .plan-session-type.threshold { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .plan-session-type.interval { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .plan-session-type.long { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .plan-session-type.rest { background: rgba(100, 116, 139, 0.1); color: #64748b; }
+        .plan-session-type.race { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+
+        .plan-session-detail {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .plan-session-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            min-width: 100px;
+        }
+
+        .plan-session-status .logged {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .plan-session-status .logged-detail {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .plan-session-status .not-logged {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .plan-session-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .plan-session-check.done {
+            background: var(--success);
+            color: white;
+        }
+
+        .plan-session-check.rest {
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+        }
+
+        .plan-session-check.missed {
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            border: 1px dashed var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .plan-session {
+                grid-template-columns: 40px 1fr;
+                gap: 8px;
+            }
+            .plan-session-status {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: flex-start;
+                align-items: center;
+            }
+            .plan-week-stats {
+                display: none;
+            }
+        }
+
         @media (max-width: 900px) {
             .run-list-header,
             .run-list-item {
@@ -1772,6 +2035,7 @@
         <!-- Tab Navigation -->
         <div class="tab-nav">
             <button class="tab-btn active" data-tab="training" onclick="switchTab('training')">Training</button>
+            <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">Plan</button>
             <button class="tab-btn" data-tab="analytics" onclick="switchTab('analytics')">Analytics</button>
             <button class="tab-btn" data-tab="runs" onclick="switchTab('runs')">Runs</button>
         </div>
@@ -1897,6 +2161,20 @@
         <!-- Runs Grid -->
         <div class="runs-grid" id="runsGrid"></div>
         </div><!-- End Runs Tab -->
+
+        <!-- Plan Tab -->
+        <div class="tab-content" id="tab-plan">
+            <div class="plan-header">
+                <div class="plan-progress-summary" id="planProgressSummary"></div>
+                <div class="plan-controls">
+                    <select id="planWeekFilter" class="week-filter" onchange="renderPlanTab()">
+                        <option value="all">All Weeks</option>
+                        <option value="current">Current Week</option>
+                    </select>
+                </div>
+            </div>
+            <div class="plan-weeks" id="planWeeks"></div>
+        </div><!-- End Plan Tab -->
     </div>
 
     <!-- Migration Modal (for upgrading old unencrypted tokens) -->
@@ -2128,6 +2406,13 @@
                     </select>
                 </div>
                 <div class="form-group">
+                    <label for="setupWeeklyMileage">Current Weekly Mileage (km) *</label>
+                    <input type="number" id="setupWeeklyMileage" min="10" max="200" step="5" placeholder="e.g., 40" required>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                        Your average weekly running distance. This determines workout complexity.
+                    </p>
+                </div>
+                <div class="form-group">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="checkbox" id="setupUseCustomPaces" onchange="toggleCustomPaces('setup')">
                         <span>Use custom training paces (optional)</span>
@@ -2215,6 +2500,13 @@
                     </select>
                 </div>
                 <div class="form-group">
+                    <label for="settingsWeeklyMileage">Current Weekly Mileage (km) *</label>
+                    <input type="number" id="settingsWeeklyMileage" min="10" max="200" step="5" placeholder="e.g., 40" required>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                        Your average weekly running distance.
+                    </p>
+                </div>
+                <div class="form-group">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="checkbox" id="settingsUseCustomPaces" onchange="toggleCustomPaces('settings')">
                         <span>Use custom training paces</span>
@@ -2263,6 +2555,426 @@
             planLength: 16
         };
 
+        // ==========================================
+        // TRAINING PLAN GENERATION (from race-planner)
+        // ==========================================
+
+        const PLAN_DISTANCES = {
+            '5k': { km: 5, label: '5K' },
+            '10k': { km: 10, label: '10K' },
+            'half': { km: 21.1, label: 'Half Marathon' },
+            'marathon': { km: 42.195, label: 'Marathon' }
+        };
+
+        const VOLUME_BANDS = {
+            '5k': [{ maxSec: 20*60, km: 60 }, { maxSec: 25*60, km: 40 }, { maxSec: Infinity, km: 25 }],
+            '10k': [{ maxSec: 40*60, km: 70 }, { maxSec: 50*60, km: 50 }, { maxSec: Infinity, km: 30 }],
+            'half': [{ maxSec: 85*60, km: 80 }, { maxSec: 100*60, km: 60 }, { maxSec: 120*60, km: 45 }, { maxSec: Infinity, km: 30 }],
+            'marathon': [{ maxSec: 180*60, km: 100 }, { maxSec: 210*60, km: 80 }, { maxSec: 240*60, km: 60 }, { maxSec: Infinity, km: 40 }]
+        };
+
+        const LONG_RUN_CAP_KM = { '5k': 16, '10k': 18, 'half': 20, 'marathon': 34 };
+        const PHASE_COLORS = { 'Base': '#7C9A78', 'Build': '#C98A3E', 'Peak': '#E8823C', 'Taper': '#5B6B66', 'Race Week': '#D9534F' };
+        const PLAN_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+        // Get distance key from km value
+        function getDistanceKey(km) {
+            if (km <= 5) return '5k';
+            if (km <= 10) return '10k';
+            if (km <= 21.5) return 'half';
+            return 'marathon';
+        }
+
+        // Get recommended peak volume based on goal time and distance
+        function recommendedPeakVolume(distanceKey, goalSec) {
+            if (!goalSec || !VOLUME_BANDS[distanceKey]) return null;
+            const bands = VOLUME_BANDS[distanceKey];
+            for (const band of bands) {
+                if (goalSec <= band.maxSec) return band.km;
+            }
+            return bands[bands.length - 1].km;
+        }
+
+        // Determine training tier based on starting volume
+        function volumeTier(startVolume) {
+            if (startVolume < 35) return 'foundation';
+            if (startVolume < 55) return 'developing';
+            return 'advanced';
+        }
+
+        // Build weekly volume plan with periodization
+        function buildVolumePlan(planLength, startVolume, targetPeak) {
+            const taperWeeksCount = planLength >= 12 ? 2 : 1;
+            const buildCount = planLength - taperWeeksCount;
+            const growthRate = 0.08;
+            const deloadFactor = 0.75;
+            const cap = targetPeak ? Math.max(targetPeak, startVolume * 1.15) : startVolume * 1.4;
+
+            const weeks = [];
+            let base = startVolume;
+            let i = 0;
+            let peakVolume = startVolume;
+
+            while (i < buildCount) {
+                const cycleLen = Math.min(4, buildCount - i);
+                let peakOfCycle = base;
+
+                for (let j = 0; j < cycleLen; j++) {
+                    const isDeload = j === 3;
+                    let vol;
+                    if (!isDeload) {
+                        vol = Math.min(base * Math.pow(1 + growthRate, j), cap);
+                        peakOfCycle = Math.max(peakOfCycle, vol);
+                    } else {
+                        vol = peakOfCycle * deloadFactor;
+                    }
+                    weeks.push({
+                        volume: Math.round(vol),
+                        isDeload,
+                        isTaper: false
+                    });
+                    peakVolume = Math.max(peakVolume, vol);
+                    i++;
+                }
+                base = peakOfCycle * 1.05;
+            }
+
+            // Add taper weeks
+            const taperFactors = taperWeeksCount === 2 ? [0.65, 0.45] : [0.5];
+            taperFactors.forEach(factor => {
+                weeks.push({
+                    volume: Math.round(peakVolume * factor),
+                    isDeload: false,
+                    isTaper: true
+                });
+            });
+
+            return { weeks, buildCount, peakVolume };
+        }
+
+        // Assign training phases to weeks
+        function assignPhases(weeks, buildCount) {
+            const baseEnd = Math.floor(buildCount * 0.4);
+            const buildEnd = Math.floor(buildCount * 0.8);
+
+            weeks.forEach((week, idx) => {
+                if (week.isTaper) {
+                    if (idx === weeks.length - 1) {
+                        week.phase = 'Race Week';
+                    } else {
+                        week.phase = 'Taper';
+                    }
+                } else if (idx < baseEnd) {
+                    week.phase = 'Base';
+                } else if (idx < buildEnd) {
+                    week.phase = 'Build';
+                } else {
+                    week.phase = 'Peak';
+                }
+            });
+        }
+
+        // Calculate long run distance for a week
+        function longRunFor(week, distanceKey) {
+            let pct = 0.28;
+            if (week.isDeload) pct = 0.25;
+            if (week.phase === 'Peak') pct = 0.33;
+            if (week.isTaper) pct = 0.25;
+
+            const km = Math.min(week.volume * pct, LONG_RUN_CAP_KM[distanceKey] || 34);
+            return Math.round(km * 10) / 10;
+        }
+
+        // Get workout template for a week
+        function getWeekTemplate(week, tier) {
+            const phase = week.phase;
+            const isFinalWeek = phase === 'Race Week';
+
+            // Base templates for each tier
+            const templates = {
+                foundation: {
+                    Base: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Easy + Strides', type: 'easy', weight: 1.2 },
+                        { day: 'Wed', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Recovery', type: 'easy', weight: 0.5 }
+                    ],
+                    Build: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Threshold', type: 'threshold', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy + Strides', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Recovery', type: 'easy', weight: 0.5 }
+                    ],
+                    Peak: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Race Pace Tempo', type: 'race', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Easy + Strides', type: 'easy', weight: 1 },
+                        { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Recovery', type: 'easy', weight: 0.5 }
+                    ]
+                },
+                developing: {
+                    Base: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Threshold', type: 'threshold', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Easy + Strides', type: 'easy', weight: 1 },
+                        { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Easy', type: 'easy', weight: 0.8 }
+                    ],
+                    Build: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Threshold', type: 'threshold', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Intervals', type: 'interval', weight: 1.3 },
+                        { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Easy', type: 'easy', weight: 0.8 }
+                    ],
+                    Peak: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Race Pace Intervals', type: 'race', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Tempo', type: 'threshold', weight: 1.3 },
+                        { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Easy', type: 'easy', weight: 0.8 }
+                    ]
+                },
+                advanced: {
+                    Base: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Threshold', type: 'threshold', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy + Strides', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Intervals', type: 'interval', weight: 1.3 },
+                        { day: 'Fri', label: 'Easy', type: 'easy', weight: 0.8 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Recovery', type: 'easy', weight: 0.6 }
+                    ],
+                    Build: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Threshold', type: 'threshold', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy + Strides', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Intervals', type: 'interval', weight: 1.3 },
+                        { day: 'Fri', label: 'Easy', type: 'easy', weight: 0.8 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Recovery', type: 'easy', weight: 0.6 }
+                    ],
+                    Peak: [
+                        { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Tue', label: 'Race Pace Intervals', type: 'race', weight: 1.5 },
+                        { day: 'Wed', label: 'Easy', type: 'easy', weight: 1 },
+                        { day: 'Thu', label: 'Tempo', type: 'threshold', weight: 1.3 },
+                        { day: 'Fri', label: 'Easy', type: 'easy', weight: 0.8 },
+                        { day: 'Sat', label: 'Long Run', type: 'long', weight: 0 },
+                        { day: 'Sun', label: 'Recovery', type: 'easy', weight: 0.6 }
+                    ]
+                }
+            };
+
+            // Taper template (same for all tiers)
+            const taperTemplate = [
+                { day: 'Mon', label: 'Easy Shakeout', type: 'easy', weight: 0.8 },
+                { day: 'Tue', label: 'Strides', type: 'easy', weight: 0.6 },
+                { day: 'Wed', label: 'Rest', type: 'rest', weight: 0 },
+                { day: 'Thu', label: 'Easy + Strides', type: 'easy', weight: 0.8 },
+                { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                { day: 'Sat', label: 'Medium Long', type: 'long', weight: 0 },
+                { day: 'Sun', label: 'Easy', type: 'easy', weight: 0.5 }
+            ];
+
+            // Race week template
+            const raceWeekTemplate = [
+                { day: 'Mon', label: 'Easy', type: 'easy', weight: 1 },
+                { day: 'Tue', label: 'Strides', type: 'easy', weight: 0.8 },
+                { day: 'Wed', label: 'Rest', type: 'rest', weight: 0 },
+                { day: 'Thu', label: 'Easy Shakeout', type: 'easy', weight: 0.6 },
+                { day: 'Fri', label: 'Rest', type: 'rest', weight: 0 },
+                { day: 'Sat', label: 'RACE DAY', type: 'race_day', weight: 0 },
+                { day: 'Sun', label: 'Recovery Walk', type: 'rest', weight: 0 }
+            ];
+
+            if (isFinalWeek) return raceWeekTemplate;
+            if (phase === 'Taper') return taperTemplate;
+
+            const tierTemplates = templates[tier] || templates.developing;
+            return tierTemplates[phase] || tierTemplates.Build;
+        }
+
+        // Build session detail string
+        function buildSessionDetail(session, paceZones, week) {
+            const type = session.type;
+            const km = session.km;
+
+            if (type === 'rest' || type === 'race_day') return null;
+
+            const formatPaceRange = (zone) => {
+                if (!zone) return '';
+                const minPace = formatPace(zone.min);
+                const maxPace = zone.max === Infinity ? '' : formatPace(zone.max);
+                return maxPace ? `${minPace}-${maxPace}/km` : `${minPace}/km or slower`;
+            };
+
+            switch (type) {
+                case 'easy':
+                    return `${km}km @ easy pace ${formatPaceRange(paceZones.easy)}`;
+                case 'long':
+                    if (week.phase === 'Build' || week.phase === 'Peak') {
+                        const easyKm = Math.round(km * 0.75 * 10) / 10;
+                        const raceKm = Math.round(km * 0.25 * 10) / 10;
+                        return `${easyKm}km easy + ${raceKm}km @ race pace ${formatPaceRange(paceZones.marathon)}`;
+                    }
+                    return `${km}km @ easy/long pace ${formatPaceRange(paceZones.easy)}`;
+                case 'threshold':
+                    const warmup = Math.max(2, Math.round(km * 0.25));
+                    const cooldown = Math.max(1.5, Math.round(km * 0.2));
+                    const work = Math.round((km - warmup - cooldown) * 10) / 10;
+                    return `${warmup}km warmup, ${work}km @ tempo ${formatPaceRange(paceZones.tempo)}, ${cooldown}km cooldown`;
+                case 'interval':
+                    const iWarmup = Math.max(2, Math.round(km * 0.25));
+                    const iCooldown = Math.max(1.5, Math.round(km * 0.2));
+                    const iWork = km - iWarmup - iCooldown;
+                    const reps = Math.max(3, Math.round(iWork / 1));
+                    return `${iWarmup}km warmup, ${reps}x1km @ interval ${formatPaceRange(paceZones.interval)} w/ 90s rest, ${iCooldown}km cooldown`;
+                case 'race':
+                    const rWarmup = Math.max(2, Math.round(km * 0.25));
+                    const rCooldown = Math.max(1.5, Math.round(km * 0.2));
+                    const rWork = Math.round((km - rWarmup - rCooldown) * 10) / 10;
+                    return `${rWarmup}km warmup, ${rWork}km @ race pace ${formatPaceRange(paceZones.marathon)}, ${rCooldown}km cooldown`;
+                default:
+                    return `${km}km`;
+            }
+        }
+
+        // Compute sessions for a week
+        function computeSessions(week, distanceKey, paceZones, tier) {
+            const template = getWeekTemplate(week, tier);
+            const sessions = [];
+            const longRunKm = week.longRun || 0;
+            const raceKm = week.phase === 'Race Week' ? PLAN_DISTANCES[distanceKey].km : 0;
+
+            // Calculate remaining volume after long run and race
+            let remaining = Math.max(0, week.volume - longRunKm - raceKm);
+            const totalWeight = template.filter(t => t.weight > 0 && t.type !== 'long').reduce((sum, t) => sum + t.weight, 0);
+
+            template.forEach(t => {
+                let km = null;
+                if (t.type === 'long') {
+                    km = longRunKm;
+                } else if (t.type === 'race_day') {
+                    km = raceKm;
+                } else if (t.type !== 'rest' && t.weight > 0) {
+                    km = Math.round((remaining * t.weight / totalWeight) * 2) / 2;
+                    km = Math.max(km, 3); // Minimum 3km for any session
+                }
+
+                const session = {
+                    day: t.day,
+                    label: t.label,
+                    type: t.type,
+                    km: km,
+                    loggedRun: null
+                };
+                session.detail = buildSessionDetail(session, paceZones, week);
+                sessions.push(session);
+            });
+
+            return sessions;
+        }
+
+        // Parse goal time string to seconds
+        function parseGoalTimeToSeconds(goalTimeStr) {
+            const parts = goalTimeStr.split(':').map(Number);
+            if (parts.length === 3) {
+                return parts[0] * 3600 + parts[1] * 60 + parts[2];
+            } else if (parts.length === 2) {
+                return parts[0] * 60 + parts[1];
+            }
+            return null;
+        }
+
+        // Main function to generate training plan
+        function generateTrainingPlan() {
+            const config = getConfig();
+            const distanceKey = getDistanceKey(config.distance);
+            const goalSec = parseGoalTimeToSeconds(config.goalTime);
+            const startVolume = config.weeklyMileage || 40;
+            const planLength = config.totalWeeks;
+
+            // Get recommended peak volume
+            const targetPeak = recommendedPeakVolume(distanceKey, goalSec) || startVolume * 1.4;
+
+            // Build volume plan
+            const { weeks, buildCount, peakVolume } = buildVolumePlan(planLength, startVolume, targetPeak);
+
+            // Assign phases
+            assignPhases(weeks, buildCount);
+
+            // Get tier
+            const tier = volumeTier(startVolume);
+
+            // Calculate week start dates (working backward from race date)
+            const raceDate = new Date(config.raceDate);
+            weeks.forEach((week, idx) => {
+                const weeksBeforeRace = weeks.length - idx;
+                const startDate = new Date(raceDate);
+                startDate.setDate(startDate.getDate() - weeksBeforeRace * 7);
+                week.startDate = startDate;
+                week.number = idx + 1;
+            });
+
+            // Calculate long runs and sessions for each week
+            weeks.forEach((week, idx) => {
+                week.longRun = longRunFor(week, distanceKey);
+                week.isFinalWeek = idx === weeks.length - 1;
+                week.sessions = computeSessions(week, distanceKey, config.paceZones, tier);
+            });
+
+            return {
+                weeks,
+                tier,
+                distanceKey,
+                peakVolume: Math.round(peakVolume),
+                totalWeeks: planLength
+            };
+        }
+
+        // Generate and store training plan
+        function generateAndStoreTrainingPlan() {
+            const plan = generateTrainingPlan();
+            localStorage.setItem('trainingPlan', JSON.stringify({
+                generatedAt: new Date().toISOString(),
+                ...plan
+            }));
+            return plan;
+        }
+
+        // Get stored training plan or generate new one
+        function getTrainingPlan() {
+            const stored = localStorage.getItem('trainingPlan');
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    // Invalid stored plan, regenerate
+                }
+            }
+            return generateAndStoreTrainingPlan();
+        }
+
+        // ==========================================
+        // END TRAINING PLAN GENERATION
+        // ==========================================
+
         // Get config from localStorage or use defaults
         function getConfig() {
             const saved = localStorage.getItem('raceConfig');
@@ -2277,6 +2989,7 @@
                     goalPacePerKm: 283,
                     totalWeeks: 16,
                     distance: 42.195,
+                    weeklyMileage: 40,
                     phases: calculatePhases(16),
                     paceZones: {
                         recovery: { min: 305, max: Infinity, name: 'Recovery', class: 'recovery' },
@@ -2310,6 +3023,7 @@
                 goalPacePerKm: goalPacePerKm,
                 totalWeeks: config.planLength,
                 distance: config.distance,
+                weeklyMileage: config.weeklyMileage || 40,
                 phases: calculatePhases(config.planLength),
                 paceZones: paceZones,
                 useCustomPaces: config.useCustomPaces || false,
@@ -2504,6 +3218,7 @@
                 distance: distance,
                 goalTime: `${hours}:${minutes}:${seconds}`,
                 planLength: parseInt(document.getElementById('setupPlanLength').value),
+                weeklyMileage: parseInt(document.getElementById('setupWeeklyMileage').value) || 40,
                 useCustomPaces: useCustomPaces
             };
 
@@ -2550,6 +3265,7 @@
             document.getElementById('settingsGoalSeconds').value = parseInt(timeParts[2]);
 
             document.getElementById('settingsPlanLength').value = config.totalWeeks;
+            document.getElementById('settingsWeeklyMileage').value = config.weeklyMileage || 40;
 
             // Set custom paces
             const useCustom = config.useCustomPaces || false;
@@ -2599,6 +3315,7 @@
                 distance: distance,
                 goalTime: `${hours}:${minutes}:${seconds}`,
                 planLength: parseInt(document.getElementById('settingsPlanLength').value),
+                weeklyMileage: parseInt(document.getElementById('settingsWeeklyMileage').value) || 40,
                 useCustomPaces: useCustomPaces
             };
 
@@ -2613,6 +3330,10 @@
             }
 
             localStorage.setItem('raceConfig', JSON.stringify(config));
+
+            // Regenerate training plan with new settings
+            generateAndStoreTrainingPlan();
+
             closeSettingsModal();
 
             // Refresh the UI with new config
@@ -2623,6 +3344,7 @@
             renderWeeklyChart();
             renderPaceZones();
             renderRuns();
+            renderPlanTab();
         }
 
         let runs = [];
@@ -2713,6 +3435,10 @@
             setupEventListeners();
             loadRunsViewMode();
             initSync();
+
+            // Generate training plan if not exists
+            generateAndStoreTrainingPlan();
+
             setInterval(updateRaceCountdown, 3600000);
         }
 
@@ -2813,6 +3539,11 @@
                 setTimeout(() => {
                     Object.values(maps).forEach(map => map.invalidateSize());
                 }, 100);
+            }
+
+            // Render plan tab when switching to it
+            if (tabId === 'plan') {
+                renderPlanTab();
             }
         }
 
@@ -3171,6 +3902,211 @@
             map.fitBounds(polyline.getBounds(), { padding: [20, 20] });
             maps[runId] = map;
         }
+
+        // ==========================================
+        // PLAN TAB RENDER FUNCTIONS
+        // ==========================================
+
+        let expandedWeeks = new Set();
+
+        function getCurrentPlanWeek() {
+            const config = getConfig();
+            const weeksToRace = Math.ceil((config.raceDate - new Date()) / (1000 * 60 * 60 * 24 * 7));
+            return Math.max(1, Math.min(config.totalWeeks - weeksToRace + 1, config.totalWeeks));
+        }
+
+        function matchRunsToSessions(week) {
+            if (!week.sessions) return;
+
+            const weekRuns = runs.filter(r => r.week === week.number);
+
+            week.sessions.forEach(session => {
+                if (session.type === 'rest' || session.type === 'race_day') {
+                    session.loggedRun = null;
+                    return;
+                }
+
+                // Try to match by day of week
+                const sessionDayIdx = PLAN_DAYS.indexOf(session.day);
+                const targetDayOfWeek = (sessionDayIdx + 1) % 7; // Convert Mon=0 to Sun=0 format
+
+                // Find a run on the same day of week within this training week
+                const match = weekRuns.find(run => {
+                    const runDate = new Date(run.date);
+                    return runDate.getDay() === targetDayOfWeek;
+                });
+
+                session.loggedRun = match || null;
+            });
+        }
+
+        function calculateWeekProgress(week) {
+            if (!week.sessions) return { completed: 0, total: 0, percentage: 0 };
+
+            const runnableSessions = week.sessions.filter(s => s.type !== 'rest' && s.type !== 'race_day');
+            const completedSessions = runnableSessions.filter(s => s.loggedRun);
+            const percentage = runnableSessions.length > 0
+                ? Math.round((completedSessions.length / runnableSessions.length) * 100)
+                : 0;
+
+            const loggedKm = runnableSessions.reduce((sum, s) => sum + (s.loggedRun?.distance || 0), 0);
+
+            return {
+                completed: completedSessions.length,
+                total: runnableSessions.length,
+                percentage,
+                loggedKm: Math.round(loggedKm * 10) / 10
+            };
+        }
+
+        function renderPlanTab() {
+            const plan = getTrainingPlan();
+            if (!plan || !plan.weeks) {
+                document.getElementById('planWeeks').innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 40px;">No training plan generated. Set up your race in Settings.</p>';
+                return;
+            }
+
+            const currentWeek = getCurrentPlanWeek();
+            const filterValue = document.getElementById('planWeekFilter')?.value || 'all';
+
+            // Match runs to sessions for all weeks
+            plan.weeks.forEach(week => matchRunsToSessions(week));
+
+            // Filter weeks
+            let weeksToShow = plan.weeks;
+            if (filterValue === 'current') {
+                weeksToShow = plan.weeks.filter(w => w.number === currentWeek);
+                // Auto-expand current week
+                expandedWeeks.add(currentWeek);
+            }
+
+            // Calculate overall progress
+            let totalSessions = 0;
+            let completedSessions = 0;
+            let totalPlannedKm = 0;
+            let totalLoggedKm = 0;
+
+            plan.weeks.forEach(week => {
+                const progress = calculateWeekProgress(week);
+                totalSessions += progress.total;
+                completedSessions += progress.completed;
+                totalPlannedKm += week.volume;
+                totalLoggedKm += progress.loggedKm;
+            });
+
+            const overallPercentage = totalSessions > 0 ? Math.round((completedSessions / totalSessions) * 100) : 0;
+
+            // Render progress summary
+            document.getElementById('planProgressSummary').innerHTML = `
+                <div class="plan-progress-stat">
+                    <div class="value">Week ${currentWeek}</div>
+                    <div class="label">of ${plan.totalWeeks}</div>
+                </div>
+                <div class="plan-progress-stat">
+                    <div class="value">${overallPercentage}%</div>
+                    <div class="label">Complete</div>
+                </div>
+                <div class="plan-progress-stat">
+                    <div class="value">${Math.round(totalLoggedKm)}</div>
+                    <div class="label">KM Logged</div>
+                </div>
+                <div class="plan-progress-stat">
+                    <div class="value" style="text-transform: capitalize;">${plan.tier}</div>
+                    <div class="label">Tier</div>
+                </div>
+            `;
+
+            // Render weeks
+            document.getElementById('planWeeks').innerHTML = weeksToShow.map(week => {
+                const isCurrentWeek = week.number === currentWeek;
+                const isExpanded = expandedWeeks.has(week.number) || isCurrentWeek;
+                const progress = calculateWeekProgress(week);
+                const phaseClass = week.phase.toLowerCase().replace(' ', '-');
+
+                return `
+                    <div class="plan-week ${isCurrentWeek ? 'current' : ''} ${isExpanded ? 'expanded' : ''}" data-week="${week.number}">
+                        <div class="plan-week-header" onclick="togglePlanWeek(${week.number})">
+                            <div class="plan-week-info">
+                                <span class="plan-week-number">Week ${week.number}</span>
+                                <span class="plan-phase-badge ${phaseClass}">${week.phase}</span>
+                                ${isCurrentWeek ? '<span style="font-size: 0.7rem; color: var(--primary); font-weight: 600;">CURRENT</span>' : ''}
+                            </div>
+                            <div class="plan-week-stats">
+                                <div class="plan-week-stat">
+                                    <div class="value">${week.volume}km</div>
+                                    <div class="label">Planned</div>
+                                </div>
+                                <div class="plan-week-stat ${progress.loggedKm > 0 ? 'completed' : ''}">
+                                    <div class="value">${progress.loggedKm}km</div>
+                                    <div class="label">Logged</div>
+                                </div>
+                                <div class="plan-week-progress">
+                                    <div class="plan-week-progress-bar" style="width: ${progress.percentage}%"></div>
+                                </div>
+                                <span class="plan-week-toggle">▼</span>
+                            </div>
+                        </div>
+                        <div class="plan-week-body">
+                            ${week.sessions.map(session => renderPlanSession(session, week)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPlanSession(session, week) {
+            const typeClass = session.type;
+            const hasRun = session.loggedRun;
+            const isRest = session.type === 'rest';
+            const isRaceDay = session.type === 'race_day';
+
+            let statusHtml = '';
+            if (isRest) {
+                statusHtml = '<span class="plan-session-check rest">-</span>';
+            } else if (isRaceDay) {
+                statusHtml = '<span class="plan-session-check" style="background: var(--primary); color: white;">★</span>';
+            } else if (hasRun) {
+                statusHtml = `
+                    <span class="plan-session-check done">✓</span>
+                    <div>
+                        <div class="logged">${hasRun.distance.toFixed(1)}km @ ${formatPace(hasRun.pace)}</div>
+                        <div class="logged-detail">${new Date(hasRun.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</div>
+                    </div>
+                `;
+            } else {
+                statusHtml = '<span class="plan-session-check missed"></span><span class="not-logged">Not logged</span>';
+            }
+
+            return `
+                <div class="plan-session">
+                    <div class="plan-session-day">${session.day}</div>
+                    <div class="plan-session-info">
+                        <div class="plan-session-title">
+                            ${session.label}
+                            ${!isRest && !isRaceDay ? `<span class="plan-session-type ${typeClass}">${session.type}</span>` : ''}
+                            ${session.km ? `<span style="color: var(--text-muted); font-weight: 400; font-size: 0.85rem;">${session.km}km</span>` : ''}
+                        </div>
+                        ${session.detail ? `<div class="plan-session-detail">${session.detail}</div>` : ''}
+                    </div>
+                    <div class="plan-session-status">
+                        ${statusHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function togglePlanWeek(weekNum) {
+            if (expandedWeeks.has(weekNum)) {
+                expandedWeeks.delete(weekNum);
+            } else {
+                expandedWeeks.add(weekNum);
+            }
+            renderPlanTab();
+        }
+
+        // ==========================================
+        // END PLAN TAB RENDER FUNCTIONS
+        // ==========================================
 
         function setupEventListeners() {
             document.getElementById('searchInput').addEventListener('input', e => {
