@@ -1999,6 +1999,7 @@
 
     <header>
         <div class="header-buttons">
+            <button class="header-btn" onclick="openPaceCalculator()" title="Pace Calculator">&#9201;</button>
             <button class="header-btn" onclick="openSettingsModal()" title="Race Settings">&#9881;</button>
             <button class="header-btn" onclick="openSyncSettings()" title="Cloud Sync">&#9729;</button>
             <button class="header-btn" id="syncBtn" onclick="manualSync()" title="Sync to Cloud">&#8635;</button>
@@ -2447,6 +2448,50 @@
                     <button type="submit" class="btn btn-primary" style="width: 100%;">Start Training</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Pace Calculator Modal -->
+    <div class="modal-overlay" id="paceCalcOverlay">
+        <div class="modal" style="max-width: 400px;">
+            <h2>Pace Calculator</h2>
+            <div class="form-group">
+                <label>Distance</label>
+                <div style="display: flex; gap: 8px;">
+                    <select id="pcDistance" onchange="updatePaceCalc()" style="flex: 1;">
+                        <option value="5">5K</option>
+                        <option value="10">10K</option>
+                        <option value="21.1">Half Marathon</option>
+                        <option value="42.195">Marathon</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <input type="number" id="pcCustomKm" placeholder="km" step="0.1" min="0.1" style="width: 80px; display: none;" oninput="updatePaceCalc()">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Pace (min:sec per km)</label>
+                <input type="text" id="pcPace" placeholder="5:00" oninput="updatePaceCalc()">
+            </div>
+            <div class="pace-calc-result" style="background: var(--bg-tertiary); padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Finish Time</span>
+                    <span id="pcFinishTime" style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">--:--:--</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Speed</span>
+                    <span id="pcSpeed" style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary);">-- km/h</span>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;">
+                <label style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; display: block;">Or calculate pace from time:</label>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <input type="text" id="pcTime" placeholder="HH:MM:SS" style="flex: 1;" oninput="updatePaceFromTime()">
+                    <span id="pcPaceFromTime" style="font-weight: 600; min-width: 70px; text-align: right;">--:--</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closePaceCalculator()">Close</button>
+            </div>
         </div>
     </div>
 
@@ -3293,6 +3338,97 @@
         function closeSettingsModal() {
             document.getElementById('settingsModalOverlay').classList.remove('active');
         }
+
+        // ==========================================
+        // PACE CALCULATOR
+        // ==========================================
+
+        function openPaceCalculator() {
+            document.getElementById('paceCalcOverlay').classList.add('active');
+            document.getElementById('pcPace').value = '5:00';
+            document.getElementById('pcDistance').value = '10';
+            document.getElementById('pcCustomKm').style.display = 'none';
+            document.getElementById('pcTime').value = '';
+            updatePaceCalc();
+        }
+
+        function closePaceCalculator() {
+            document.getElementById('paceCalcOverlay').classList.remove('active');
+        }
+
+        function updatePaceCalc() {
+            const distanceSelect = document.getElementById('pcDistance');
+            const customKmInput = document.getElementById('pcCustomKm');
+            const paceInput = document.getElementById('pcPace');
+
+            // Show/hide custom km input
+            if (distanceSelect.value === 'custom') {
+                customKmInput.style.display = 'block';
+            } else {
+                customKmInput.style.display = 'none';
+            }
+
+            // Get distance in km
+            let km = parseFloat(distanceSelect.value);
+            if (distanceSelect.value === 'custom') {
+                km = parseFloat(customKmInput.value) || 0;
+            }
+
+            // Parse pace (mm:ss)
+            const paceStr = paceInput.value;
+            const paceSec = parsePaceToSeconds(paceStr);
+
+            // Calculate finish time
+            const finishTimeEl = document.getElementById('pcFinishTime');
+            const speedEl = document.getElementById('pcSpeed');
+
+            if (km > 0 && paceSec && paceSec > 0) {
+                const totalSec = Math.round(paceSec * km);
+                finishTimeEl.textContent = formatDuration(totalSec);
+
+                // Calculate speed in km/h
+                const speedKmh = (3600 / paceSec).toFixed(2);
+                speedEl.textContent = `${speedKmh} km/h`;
+            } else {
+                finishTimeEl.textContent = '--:--:--';
+                speedEl.textContent = '-- km/h';
+            }
+        }
+
+        function updatePaceFromTime() {
+            const distanceSelect = document.getElementById('pcDistance');
+            const customKmInput = document.getElementById('pcCustomKm');
+            const timeInput = document.getElementById('pcTime');
+            const paceFromTimeEl = document.getElementById('pcPaceFromTime');
+
+            // Get distance in km
+            let km = parseFloat(distanceSelect.value);
+            if (distanceSelect.value === 'custom') {
+                km = parseFloat(customKmInput.value) || 0;
+            }
+
+            // Parse time (HH:MM:SS or MM:SS)
+            const timeStr = timeInput.value;
+            const parts = timeStr.split(':').map(Number);
+            let totalSec = 0;
+
+            if (parts.length === 3 && parts.every(p => !isNaN(p))) {
+                totalSec = parts[0] * 3600 + parts[1] * 60 + parts[2];
+            } else if (parts.length === 2 && parts.every(p => !isNaN(p))) {
+                totalSec = parts[0] * 60 + parts[1];
+            }
+
+            if (km > 0 && totalSec > 0) {
+                const paceSec = totalSec / km;
+                paceFromTimeEl.textContent = formatPace(paceSec) + '/km';
+            } else {
+                paceFromTimeEl.textContent = '--:--';
+            }
+        }
+
+        // ==========================================
+        // END PACE CALCULATOR
+        // ==========================================
 
         function saveSettings(event) {
             event.preventDefault();
