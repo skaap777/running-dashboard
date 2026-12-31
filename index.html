@@ -2414,6 +2414,13 @@
                     </p>
                 </div>
                 <div class="form-group">
+                    <label for="setupLongRunDay">Long Run Day</label>
+                    <select id="setupLongRunDay">
+                        <option value="Sat" selected>Saturday</option>
+                        <option value="Sun">Sunday</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="checkbox" id="setupUseCustomPaces" onchange="toggleCustomPaces('setup')">
                         <span>Use custom training paces (optional)</span>
@@ -2550,6 +2557,13 @@
                     <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
                         Your average weekly running distance.
                     </p>
+                </div>
+                <div class="form-group">
+                    <label for="settingsLongRunDay">Long Run Day</label>
+                    <select id="settingsLongRunDay">
+                        <option value="Sat">Saturday</option>
+                        <option value="Sun">Sunday</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
@@ -2731,7 +2745,7 @@
         }
 
         // Get workout template for a week
-        function getWeekTemplate(week, tier) {
+        function getWeekTemplate(week, tier, longRunDay = 'Sat') {
             const phase = week.phase;
             const isFinalWeek = phase === 'Race Week';
 
@@ -2848,11 +2862,29 @@
                 { day: 'Sun', label: 'Recovery Walk', type: 'rest', weight: 0 }
             ];
 
-            if (isFinalWeek) return raceWeekTemplate;
-            if (phase === 'Taper') return taperTemplate;
+            let template;
+            if (isFinalWeek) {
+                template = raceWeekTemplate;
+            } else if (phase === 'Taper') {
+                template = taperTemplate;
+            } else {
+                const tierTemplates = templates[tier] || templates.developing;
+                template = tierTemplates[phase] || tierTemplates.Build;
+            }
 
-            const tierTemplates = templates[tier] || templates.developing;
-            return tierTemplates[phase] || tierTemplates.Build;
+            // Swap Saturday and Sunday if long run day is Sunday
+            if (longRunDay === 'Sun') {
+                template = template.map(session => {
+                    if (session.day === 'Sat') {
+                        return { ...session, day: 'Sun' };
+                    } else if (session.day === 'Sun') {
+                        return { ...session, day: 'Sat' };
+                    }
+                    return session;
+                });
+            }
+
+            return template;
         }
 
         // Build session detail string
@@ -2901,8 +2933,8 @@
         }
 
         // Compute sessions for a week
-        function computeSessions(week, distanceKey, paceZones, tier) {
-            const template = getWeekTemplate(week, tier);
+        function computeSessions(week, distanceKey, paceZones, tier, longRunDay = 'Sat') {
+            const template = getWeekTemplate(week, tier, longRunDay);
             const sessions = [];
             const longRunKm = week.longRun || 0;
             const raceKm = week.phase === 'Race Week' ? PLAN_DISTANCES[distanceKey].km : 0;
@@ -2978,10 +3010,11 @@
             });
 
             // Calculate long runs and sessions for each week
+            const longRunDay = config.longRunDay || 'Sat';
             weeks.forEach((week, idx) => {
                 week.longRun = longRunFor(week, distanceKey);
                 week.isFinalWeek = idx === weeks.length - 1;
-                week.sessions = computeSessions(week, distanceKey, config.paceZones, tier);
+                week.sessions = computeSessions(week, distanceKey, config.paceZones, tier, longRunDay);
             });
 
             return {
@@ -3035,6 +3068,7 @@
                     totalWeeks: 16,
                     distance: 42.195,
                     weeklyMileage: 40,
+                    longRunDay: 'Sat',
                     phases: calculatePhases(16),
                     paceZones: {
                         recovery: { min: 305, max: Infinity, name: 'Recovery', class: 'recovery' },
@@ -3069,6 +3103,7 @@
                 totalWeeks: config.planLength,
                 distance: config.distance,
                 weeklyMileage: config.weeklyMileage || 40,
+                longRunDay: config.longRunDay || 'Sat',
                 phases: calculatePhases(config.planLength),
                 paceZones: paceZones,
                 useCustomPaces: config.useCustomPaces || false,
@@ -3264,6 +3299,7 @@
                 goalTime: `${hours}:${minutes}:${seconds}`,
                 planLength: parseInt(document.getElementById('setupPlanLength').value),
                 weeklyMileage: parseInt(document.getElementById('setupWeeklyMileage').value) || 40,
+                longRunDay: document.getElementById('setupLongRunDay').value || 'Sat',
                 useCustomPaces: useCustomPaces
             };
 
@@ -3311,6 +3347,7 @@
 
             document.getElementById('settingsPlanLength').value = config.totalWeeks;
             document.getElementById('settingsWeeklyMileage').value = config.weeklyMileage || 40;
+            document.getElementById('settingsLongRunDay').value = config.longRunDay || 'Sat';
 
             // Set custom paces
             const useCustom = config.useCustomPaces || false;
@@ -3452,6 +3489,7 @@
                 goalTime: `${hours}:${minutes}:${seconds}`,
                 planLength: parseInt(document.getElementById('settingsPlanLength').value),
                 weeklyMileage: parseInt(document.getElementById('settingsWeeklyMileage').value) || 40,
+                longRunDay: document.getElementById('settingsLongRunDay').value || 'Sat',
                 useCustomPaces: useCustomPaces
             };
 
